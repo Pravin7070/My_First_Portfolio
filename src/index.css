@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  font-family: 'Kanit', sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Smooth background transition when toggling modes */
+html, body, #root, .main-wrapper {
+  transition: background-color 0.5s cubic-bezier(0.25, 1, 0.5, 1), color 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Dark mode default rules */
+html.dark, html.dark body, html.dark #root, html.dark .main-wrapper {
+  background-color: #0C0C0C;
+}
+
+/* Light mode optional rules */
+html:not(.dark), html:not(.dark) body, html:not(.dark) #root, html:not(.dark) .main-wrapper {
+  background-color: #F9FAFB;
+}
+
+/* Special heading gradient styling */
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* For Light Mode, we use a darker elegant slate gradient */
+html:not(.dark) .hero-heading {
+  background: linear-gradient(180deg, #1E293B 0%, #64748B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbars but preserve functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom will-change helper */
+.will-change-transform {
+  will-change: transform;
+}
