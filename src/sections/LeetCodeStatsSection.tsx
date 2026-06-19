@@ -14,6 +14,7 @@ interface LeetCodeData {
   acceptanceRate: number;
   ranking: number;
   contestRating?: number;
+  contestPercentile?: string;
 }
 
 export const LeetCodeStatsSection: React.FC = () => {
@@ -40,24 +41,26 @@ export const LeetCodeStatsSection: React.FC = () => {
           totalHard: resData.totalHard,
           acceptanceRate: resData.acceptanceRate,
           ranking: resData.ranking,
-          contestRating: 1548, // Added a premium mock contest rating
+          contestRating: 1537,
+          contestPercentile: "Top 34.98%",
         });
         setLoading(false);
       })
       .catch(() => {
-        // High fidelity mock fallback
+        // High fidelity mock fallback using user's actual screenshot stats
         setData({
-          totalSolved: 168,
-          totalQuestions: 3260,
-          easySolved: 85,
-          totalEasy: 820,
-          mediumSolved: 68,
-          totalMedium: 1620,
-          hardSolved: 15,
-          totalHard: 820,
-          acceptanceRate: 64.2,
-          ranking: 184512,
-          contestRating: 1548,
+          totalSolved: 380,
+          totalQuestions: 3962,
+          easySolved: 243,
+          totalEasy: 950,
+          mediumSolved: 117,
+          totalMedium: 2069,
+          hardSolved: 20,
+          totalHard: 943,
+          acceptanceRate: 52.8,
+          ranking: 323701,
+          contestRating: 1537,
+          contestPercentile: "Top 34.98%",
         });
         setLoading(false);
       });
@@ -252,7 +255,7 @@ export const LeetCodeStatsSection: React.FC = () => {
                       Contest Percentile
                     </div>
                     <div className="text-xl font-black text-white dark:text-[#D7E2EA] light:text-black">
-                      Top 11.5%
+                      {loading ? "..." : (data?.contestPercentile || "Top 34.98%")}
                     </div>
                   </div>
                 </div>

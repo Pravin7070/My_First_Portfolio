@@ -1,11 +1,17 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Github } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { Github, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
 import { LiveProjectButton } from '../components/LiveProjectButton';
-import portfolioImg from '../assets/portfolio_mockup.png';
+import agroclaimLoginImg from '../assets/agroclaim_login.png';
+import agroclaimDashboardImg from '../assets/agroclaim_dashboard.png';
+import agroclaimClaimImg from '../assets/agroclaim_claim.png';
+import agroclaimMoneyImg from '../assets/agroclaim_money.png';
 import tutorImg from '../assets/tutor_mockup.png';
-import trafficImg from '../assets/traffic_mockup.png';
+import trafficSimulationImg from '../assets/traffic_simulation.png';
+import trafficInsightsImg from '../assets/traffic_insights.png';
+import trafficEventImg from '../assets/traffic_event.png';
+import trafficDashboardImg from '../assets/traffic_dashboard.png';
 
 interface ProjectData {
   number: string;
@@ -17,19 +23,26 @@ interface ProjectData {
   col1_img1: string;
   col1_img2: string;
   col2_img: string;
+  gallery?: string[];
 }
 
 const PROJECTS: ProjectData[] = [
   {
     number: "01",
-    name: "Self-Updating Portfolio",
-    category: "Personal Project",
-    liveUrl: "https://your-portfolio-url.com",
-    githubUrl: "https://github.com/Pravin7070/self-updating-portfolio",
-    description: "A dynamic portfolio platform that automatically updates project information, skills, GitHub activity, and achievements without manual intervention. Built with modern web technologies and API integrations, the system ensures that the portfolio always reflects the latest professional accomplishments and development progress.",
-    col1_img1: portfolioImg,
-    col1_img2: portfolioImg,
-    col2_img: portfolioImg,
+    name: "Agroclaim",
+    category: "AI / Web App Project",
+    liveUrl: "#",
+    githubUrl: "https://github.com/Pravin7070/Agroclaim",
+    description: "AgroClaim is an AI-powered crop damage claim system where farmers upload details and images, and officers review them with AI-based analysis and fraud detection to ensure fast, transparent, and accurate compensation.",
+    col1_img1: agroclaimClaimImg,
+    col1_img2: agroclaimMoneyImg,
+    col2_img: agroclaimDashboardImg,
+    gallery: [
+      agroclaimDashboardImg,
+      agroclaimLoginImg,
+      agroclaimClaimImg,
+      agroclaimMoneyImg
+    ]
   },
   {
     number: "02",
@@ -49,9 +62,15 @@ const PROJECTS: ProjectData[] = [
     liveUrl: "#",
     githubUrl: "https://github.com/Pravin7070/smart-traffic-management",
     description: "An AI-powered traffic management solution designed to optimize urban transportation systems. The platform leverages computer vision, real-time vehicle detection, adaptive traffic signal control, emergency vehicle prioritization, and predictive analytics to reduce congestion, improve traffic flow, and enhance road safety.",
-    col1_img1: trafficImg,
-    col1_img2: trafficImg,
-    col2_img: trafficImg,
+    col1_img1: trafficDashboardImg,
+    col1_img2: trafficInsightsImg,
+    col2_img: trafficSimulationImg,
+    gallery: [
+      trafficSimulationImg,
+      trafficDashboardImg,
+      trafficInsightsImg,
+      trafficEventImg
+    ]
   }
 ];
 
@@ -59,9 +78,10 @@ interface ProjectCardProps {
   index: number;
   project: ProjectData;
   total: number;
+  onImageClick: (project: ProjectData, imgIndex: number) => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total, onImageClick }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   
   // Track scroll of this card's container to scale it down slightly as we scroll past it
@@ -73,6 +93,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.85]);
+
+  const gallery = project.gallery || [project.col1_img1, project.col1_img2, project.col2_img];
+  
+  const handleImageClick = (imgSrc: string) => {
+    const idx = gallery.indexOf(imgSrc);
+    onImageClick(project, idx !== -1 ? idx : 0);
+  };
 
   return (
     <div 
@@ -132,8 +159,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
           {/* Left Column (40% width) - 2 Stacked Images */}
           <div className="col-span-4 flex flex-col gap-3 md:gap-4 h-full">
             <div 
-              className="w-full rounded-[20px] sm:rounded-[30px] md:rounded-[40px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10"
+              className="w-full rounded-[20px] sm:rounded-[30px] md:rounded-[40px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10 cursor-zoom-in"
               style={{ height: 'clamp(100px, 13vw, 180px)' }}
+              onClick={() => handleImageClick(project.col1_img1)}
             >
               <img 
                 src={project.col1_img1} 
@@ -142,7 +170,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
               />
             </div>
             <div 
-              className="w-full flex-grow rounded-[20px] sm:rounded-[30px] md:rounded-[40px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10"
+              className="w-full flex-grow rounded-[20px] sm:rounded-[30px] md:rounded-[40px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10 cursor-zoom-in"
+              onClick={() => handleImageClick(project.col1_img2)}
             >
               <img 
                 src={project.col1_img2} 
@@ -154,7 +183,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
 
           {/* Right Column (60% width) - 1 Tall Image */}
           <div className="col-span-6 h-full">
-            <div className="w-full h-full rounded-[25px] sm:rounded-[35px] md:rounded-[50px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10">
+            <div 
+              className="w-full h-full rounded-[25px] sm:rounded-[35px] md:rounded-[50px] overflow-hidden border border-textSoft/10 dark:border-[#D7E2EA]/10 cursor-zoom-in"
+              onClick={() => handleImageClick(project.col2_img)}
+            >
               <img 
                 src={project.col2_img} 
                 alt={`${project.name} Full Layout`} 
@@ -169,6 +201,45 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total }) => {
 };
 
 export const ProjectsSection: React.FC = () => {
+  const [activeProject, setActiveProject] = React.useState<ProjectData | null>(null);
+  const [currentImageIndex, setCurrentImageIndex] = React.useState<number>(0);
+
+  const handleImageClick = (project: ProjectData, imgIndex: number) => {
+    setActiveProject(project);
+    setCurrentImageIndex(imgIndex);
+  };
+
+  const handleClose = () => {
+    setActiveProject(null);
+  };
+
+  const activeGallery = activeProject 
+    ? (activeProject.gallery || [activeProject.col1_img1, activeProject.col1_img2, activeProject.col2_img])
+    : [];
+
+  const handlePrev = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
+  };
+
+  const handleNext = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev + 1) % activeGallery.length);
+  };
+
+  // Keyboard navigation
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!activeProject) return;
+      if (e.key === 'Escape') handleClose();
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight') handleNext();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeProject, activeGallery.length]);
+
   return (
     <section 
       id="projects" 
@@ -190,10 +261,104 @@ export const ProjectsSection: React.FC = () => {
               index={index} 
               project={project} 
               total={PROJECTS.length}
+              onImageClick={handleImageClick}
             />
           ))}
         </div>
       </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={handleClose}
+            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/95 backdrop-blur-md p-4 sm:p-6 md:p-8 cursor-zoom-out"
+          >
+            {/* Header info */}
+            <div className="absolute top-4 left-6 right-6 flex justify-between items-center text-white z-10 pointer-events-none">
+              <div>
+                <h4 className="font-bold text-sm sm:text-base uppercase tracking-wider">{activeProject.name}</h4>
+                <p className="text-xs text-white/60 uppercase">{activeProject.category}</p>
+              </div>
+              <div className="text-xs sm:text-sm font-semibold bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
+                {currentImageIndex + 1} / {activeGallery.length}
+              </div>
+            </div>
+
+            {/* Close Button */}
+            <button
+              onClick={handleClose}
+              className="absolute top-4 right-4 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-20 pointer-events-auto"
+              title="Close (Esc)"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Main Image Container */}
+            <div className="relative flex items-center justify-center w-full max-w-5xl h-[70vh] sm:h-[75vh] md:h-[80vh] pointer-events-auto">
+              {/* Left arrow */}
+              {activeGallery.length > 1 && (
+                <button
+                  onClick={handlePrev}
+                  className="absolute left-2 sm:left-4 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-10"
+                  title="Previous"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+              )}
+
+              {/* Image */}
+              <motion.img
+                key={currentImageIndex}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25 }}
+                src={activeGallery[currentImageIndex]}
+                alt={`${activeProject.name} gallery image`}
+                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                onClick={(e) => e.stopPropagation()} // Prevent closing when clicking image
+              />
+
+              {/* Right arrow */}
+              {activeGallery.length > 1 && (
+                <button
+                  onClick={handleNext}
+                  className="absolute right-2 sm:right-4 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-10"
+                  title="Next"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              )}
+            </div>
+
+            {/* Thumbnails indicator at the bottom */}
+            {activeGallery.length > 1 && (
+              <div 
+                className="flex items-center gap-2 sm:gap-3 mt-4 sm:mt-6 bg-white/5 p-2 rounded-2xl backdrop-blur-sm pointer-events-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {activeGallery.map((imgSrc, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentImageIndex(index)}
+                    className={`w-12 h-8 sm:w-16 sm:h-10 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+                      index === currentImageIndex 
+                        ? 'border-purple-500 scale-105 shadow-[0_0_10px_rgba(168,85,247,0.5)]' 
+                        : 'border-white/10 hover:border-white/40 opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={imgSrc} className="w-full h-full object-cover" alt="Thumbnail" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

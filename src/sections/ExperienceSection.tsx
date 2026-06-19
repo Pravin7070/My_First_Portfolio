@@ -33,7 +33,7 @@ export const ExperienceSection: React.FC = () => {
       <div className="max-w-5xl w-full">
         {/* Heading */}
         <FadeIn delay={0} y={40} className="w-full text-center">
-          <h2 className="hero-heading font-black uppercase text-center leading-none tracking-tight text-[3.2rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] mb-16 sm:mb-20">
+          <h2 className="hero-heading font-black uppercase text-center leading-none tracking-tight text-[8vw] sm:text-[7.5vw] md:text-[7vw] lg:text-[8rem] mb-16 sm:mb-20">
             Experience
           </h2>
         </FadeIn>

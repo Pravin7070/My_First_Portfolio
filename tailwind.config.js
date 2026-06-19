@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -12,12 +14,16 @@ export default {
       },
       colors: {
         darkBg: '#0C0C0C',
-        textSoft: '#D7E2EA',
+        textSoft: '#374151', // Elegant dark slate for light mode readability
       },
       animation: {
         'spin-slow': 'spin 15s linear infinite',
       }
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(function({ addVariant }) {
+      addVariant('light', 'html:not(.dark) &')
+    })
+  ],
 }
