@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Server, Database, Cpu, Wrench } from 'lucide-react';
+import { Database, Wrench } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
 
 interface SkillCategory {
@@ -11,29 +11,34 @@ interface SkillCategory {
 
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Frontend",
-    icon: <Layout className="w-6 h-6 text-purple-400" />,
-    skills: ["React", "JavaScript"]
+    title: "Frontend Development",
+    icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" className="w-6 h-6 object-contain" alt="React Logo" />,
+    skills: ["React.js", "JavaScript (ES6+)", "TypeScript", "HTML5 & CSS3", "Tailwind CSS", "Responsive UI"]
   },
   {
-    title: "Backend",
-    icon: <Server className="w-6 h-6 text-blue-400" />,
-    skills: ["Node.js", "Express.js", "Python"]
+    title: "Backend Development",
+    icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" className="w-6 h-6 object-contain" alt="NodeJS Logo" />,
+    skills: ["Node.js", "Express.js", "REST APIs", "MVC Architecture", "User Auth (JWT)", "API Routing"]
   },
   {
-    title: "Databases",
+    title: "Python Programming",
+    icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" className="w-6 h-6 object-contain" alt="Python Logo" />,
+    skills: ["Python Core", "Object-Oriented Programming", "Data Science (Pandas/NumPy)", "Scripting & Automation", "Django / Flask"]
+  },
+  {
+    title: "Java Programming",
+    icon: <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" className="w-6 h-6 object-contain" alt="Java Logo" />,
+    skills: ["Core Java", "JVM, JDK & JRE", "OOPs Principles", "Multi-Threading & Collections", "Spring Boot & Hibernate"]
+  },
+  {
+    title: "Databases & AI",
     icon: <Database className="w-6 h-6 text-green-400" />,
-    skills: ["MySQL", "MongoDB", "PostgreSQL"]
+    skills: ["MySQL", "MongoDB", "PostgreSQL", "Database Schema Design", "OpenAI & Gemini API", "Hugging Face"]
   },
   {
-    title: "AI / Generative AI",
-    icon: <Cpu className="w-6 h-6 text-amber-400 animate-pulse" />,
-    skills: ["OpenAI", "Gemini API", "Hugging Face"]
-  },
-  {
-    title: "Tools",
+    title: "Tools & DevOps",
     icon: <Wrench className="w-6 h-6 text-rose-400" />,
-    skills: ["Git", "GitHub", "VS Code", "Postman"]
+    skills: ["Git & GitHub", "VS Code IDE", "Postman API client", "NPM & package managers", "Command Line Interface", "Vite build tool"]
   }
 ];
 

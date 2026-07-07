@@ -7,7 +7,9 @@ import agroclaimLoginImg from '../assets/agroclaim_login.png';
 import agroclaimDashboardImg from '../assets/agroclaim_dashboard.png';
 import agroclaimClaimImg from '../assets/agroclaim_claim.png';
 import agroclaimMoneyImg from '../assets/agroclaim_money.png';
-import tutorImg from '../assets/tutor_mockup.png';
+import peertutorLoginImg from '../assets/peertutor_login.png';
+import peertutorBookingImg from '../assets/peertutor_booking.png';
+import peertutorListImg from '../assets/peertutor_list.png';
 import trafficSimulationImg from '../assets/traffic_simulation.png';
 import trafficInsightsImg from '../assets/traffic_insights.png';
 import trafficEventImg from '../assets/traffic_event.png';
@@ -31,8 +33,8 @@ const PROJECTS: ProjectData[] = [
     number: "01",
     name: "Agroclaim",
     category: "AI / Web App Project",
-    liveUrl: "#",
-    githubUrl: "https://github.com/Pravin7070/Agroclaim",
+    liveUrl: "https://agro-claim.vercel.app/",
+    githubUrl: "https://github.com/Pravin7070/AgroClaim.git",
     description: "AgroClaim is an AI-powered crop damage claim system where farmers upload details and images, and officers review them with AI-based analysis and fraud detection to ensure fast, transparent, and accurate compensation.",
     col1_img1: agroclaimClaimImg,
     col1_img2: agroclaimMoneyImg,
@@ -48,19 +50,24 @@ const PROJECTS: ProjectData[] = [
     number: "02",
     name: "Peer Tutor Matchmaker",
     category: "Academic / Full Stack Project",
-    liveUrl: "https://your-peer-tutor-app.com",
-    githubUrl: "https://github.com/Pravin7070/peer-tutor-matchmaker",
+    liveUrl: "#",
+    githubUrl: "https://github.com/Pravin7070/PeerTutorMatchmaker.git",
     description: "A full-stack tutoring platform that connects students with qualified tutors based on subjects, availability, and learning preferences. The system provides tutor discovery, session scheduling, booking management, and secure user authentication through a scalable backend architecture.",
-    col1_img1: tutorImg,
-    col1_img2: tutorImg,
-    col2_img: tutorImg,
+    col1_img1: peertutorLoginImg,
+    col1_img2: peertutorBookingImg,
+    col2_img: peertutorListImg,
+    gallery: [
+      peertutorListImg,
+      peertutorLoginImg,
+      peertutorBookingImg
+    ]
   },
   {
     number: "03",
     name: "Smart Traffic Management",
     category: "Research / AI Project",
-    liveUrl: "#",
-    githubUrl: "https://github.com/Pravin7070/smart-traffic-management",
+    liveUrl: "https://smart-traffic-management-system-green.vercel.app/",
+    githubUrl: "https://github.com/Pravin7070/smart_traffic_management_system.git",
     description: "An AI-powered traffic management solution designed to optimize urban transportation systems. The platform leverages computer vision, real-time vehicle detection, adaptive traffic signal control, emergency vehicle prioritization, and predictive analytics to reduce congestion, improve traffic flow, and enhance road safety.",
     col1_img1: trafficDashboardImg,
     col1_img2: trafficInsightsImg,
@@ -78,21 +85,17 @@ interface ProjectCardProps {
   index: number;
   project: ProjectData;
   total: number;
+  progress: any;
   onImageClick: (project: ProjectData, imgIndex: number) => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total, onImageClick }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total, progress, onImageClick }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   
-  // Track scroll of this card's container to scale it down slightly as we scroll past it
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start start', 'end start']
-  });
-
-  const targetScale = 1 - (total - 1 - index) * 0.03;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.85]);
+  const targetScale = 1 - (total - 1 - index) * 0.05;
+  const range = [index * 0.25, 1];
+  const scale = useTransform(progress, range, [1, targetScale]);
+  const opacity = useTransform(progress, range, [1, 0.85]);
 
   const gallery = project.gallery || [project.col1_img1, project.col1_img2, project.col2_img];
   
@@ -121,9 +124,22 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total, onImag
               <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-purple-400">
                 {project.category}
               </span>
-              <h3 className="font-bold uppercase text-textSoft dark:text-[#D7E2EA] text-[1.1rem] sm:text-[1.5rem] md:text-[1.8rem] leading-tight mt-0.5">
-                {project.name}
-              </h3>
+              {project.liveUrl !== '#' ? (
+                <a 
+                  href={project.liveUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="group/title block mt-0.5"
+                >
+                  <h3 className="font-bold uppercase text-textSoft dark:text-[#D7E2EA] group-hover/title:text-purple-400 transition-colors duration-200 text-[1.1rem] sm:text-[1.5rem] md:text-[1.8rem] leading-tight">
+                    {project.name}
+                  </h3>
+                </a>
+              ) : (
+                <h3 className="font-bold uppercase text-textSoft dark:text-[#D7E2EA] text-[1.1rem] sm:text-[1.5rem] md:text-[1.8rem] leading-tight mt-0.5">
+                  {project.name}
+                </h3>
+              )}
             </div>
           </div>
 
@@ -203,6 +219,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, total, onImag
 export const ProjectsSection: React.FC = () => {
   const [activeProject, setActiveProject] = React.useState<ProjectData | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = React.useState<number>(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end']
+  });
 
   const handleImageClick = (project: ProjectData, imgIndex: number) => {
     setActiveProject(project);
@@ -254,13 +276,14 @@ export const ProjectsSection: React.FC = () => {
         </FadeIn>
 
         {/* Stacking Cards Container */}
-        <div className="w-full flex flex-col gap-2 relative mt-4">
+        <div ref={containerRef} className="w-full flex flex-col gap-2 relative mt-4">
           {PROJECTS.map((project, index) => (
             <ProjectCard 
               key={project.number} 
               index={index} 
               project={project} 
               total={PROJECTS.length}
+              progress={scrollYProgress}
               onImageClick={handleImageClick}
             />
           ))}
